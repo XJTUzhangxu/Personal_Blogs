@@ -1,0 +1,20 @@
+# Hugo
+public/
+resources/
+.hugo_build.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Backup
+backup_*
+*.zip
+*.bak
+
+# Node if any
+node_modules/

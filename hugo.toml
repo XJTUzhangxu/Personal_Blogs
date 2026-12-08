@@ -1,0 +1,57 @@
+﻿baseURL = "https://www.zhangxu6.com/"
+languageCode = "zh-cn"
+title = "张旭的个人网站"
+theme = "PaperMod"
+
+[params]
+  author = "张旭"
+  description = "热爱技术与创造 | FPGA & AI 开发者"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+
+[params.profileMode]
+  enabled = true
+  title = "张旭"
+  subtitle = "热爱技术与创造 | FPGA & AI 开发者"
+  imageUrl = "/images/avatar.png"
+  imageTitle = "张旭"
+  imageWidth = 180
+  imageHeight = 180
+
+[[params.socialIcons]]
+  name = "github"
+  url = "https://github.com/XJTUzhangxu"
+[[params.socialIcons]]
+  name = "discord"
+  url = "https://discord.gg/你的邀请码"
+[[params.socialIcons]]
+  name = "x"
+  url = "https://x.com/你的账号"
+[[params.socialIcons]]
+  name = "buymeacoffee"
+  url = "https://buymeacoffee.com/你的账号"
+
+[[menu.main]]
+  name = "博客"
+  url = "/posts/"
+  weight = 1
+[[menu.main]]
+  name = "目录"
+  url = "/categories/"
+  weight = 2
+[[menu.main]]
+  name = "标签"
+  url = "/tags/"
+  weight = 3
+[[menu.main]]
+  name = "简历"
+  url = "/resume/"
+  weight = 4
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true

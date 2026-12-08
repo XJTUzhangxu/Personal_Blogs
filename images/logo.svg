@@ -1,0 +1,29 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- 背景圆形（可选，透明背景） -->
+    <circle cx="50" cy="50" r="45" fill="none" stroke="#007BFF" stroke-width="2"/>
+
+    <!-- ZX 元素（核心文字） -->
+    <text x="40" y="60" font-size="40" font-family="Arial, sans-serif" fill="#007BFF" font-weight="bold">
+        ZX
+    </text>
+
+    <!-- FPGA 网格（方格图案，象征电路板） -->
+    <g fill="#666666" stroke="#666666" stroke-width="0.5">
+        <rect x="20" y="20" width="10" height="10"/>
+        <rect x="30" y="20" width="10" height="10"/>
+        <rect x="20" y="30" width="10" height="10"/>
+        <rect x="30" y="30" width="10" height="10"/>
+    </g>
+
+    <!-- 数字波形（正弦波） -->
+    <path d="M 10 70 Q 30 60 50 70 Q 70 80 90 70" fill="none" stroke="#007BFF" stroke-width="2"/>
+
+    <!-- 人工智能（神经网络节点） -->
+    <g fill="#007BFF" stroke="#007BFF" stroke-width="0.5">
+        <circle cx="80" cy="30" r="3"/>
+        <circle cx="90" cy="40" r="3"/>
+        <circle cx="70" cy="40" r="3"/>
+        <line x1="80" y1="33" x2="90" y2="43" stroke="#007BFF"/>
+        <line x1="80" y1="33" x2="70" y2="43" stroke="#007BFF"/>
+    </g>
+</svg>
