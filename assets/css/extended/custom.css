@@ -1,0 +1,312 @@
+/* 自定义扩展样式 - 所有之前的优化集中在此，保证被 PaperMod resources.Match "css/extended/*.css" 正确打包 */
+
+/* === 1. 标题层级优化（解决三级标题太小问题） === */
+.md-content h2 {
+    font-size: 1.85rem !important;
+    font-weight: 700;
+    margin-top: 3rem;
+    margin-bottom: 1.25rem;
+    color: var(--primary-color, inherit);
+}
+
+.md-content h3 {
+    font-size: 1.55rem !important;
+    font-weight: 600;
+    margin-top: 2.25rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color, inherit);
+}
+
+.md-content h4 {
+    font-size: 1.4rem !important;
+    font-weight: 600;
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+    color: var(--primary-color, inherit);
+}
+
+.md-content h5,
+.md-content h6 {
+    font-size: 1.2rem !important;
+    font-weight: 500;
+}
+
+/* === 2. 行内代码优化（更大、更粗、更好读） === */
+:not(pre) > code {
+    background-color: #f1f3f5;
+    color: #c026d3;
+    padding: 0.25em 0.5em;
+    margin: 0 0.15em;
+    border-radius: 5px;
+    font-size: 0.97em;
+    font-weight: 500;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    vertical-align: baseline;
+    white-space: nowrap;
+    letter-spacing: -0.015em;
+}
+
+[data-theme="dark"] :not(pre) > code {
+    background-color: #2a2a2e;
+    color: #f472b6;
+    border-color: #4b5563;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+:not(pre) > code:hover {
+    background-color: #e2e8f0;
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] :not(pre) > code:hover {
+    background-color: #3f3f46;
+    border-color: #64748b;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* === 3. 可折叠代码块美化（details/summary） === */
+details {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 1.5rem 0;
+    padding: 0;
+    background-color: var(--entry);
+    overflow: hidden;
+}
+
+summary {
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary-color);
+    list-style: none;
+    background-color: rgba(0, 123, 255, 0.05);
+    border-radius: 6px;
+}
+
+summary:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+details[open] summary {
+    border-bottom: 1px solid var(--border);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+details > *:not(summary) {
+    padding: 1.25rem;
+    border-top: 1px solid var(--border);
+}
+
+/* === 4. 算法/伪代码块（参考你提供的论文图片风格） === */
+.algorithm {
+    background-color: #f8f9fa;
+    border: 1px solid #e2e8f0;
+    padding: 2rem;
+    margin: 2.5rem 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    font-size: 0.95em;
+    line-height: 1.65;
+    position: relative;
+}
+
+.algorithm h4,
+.algorithm strong:first-child {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e2937;
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #e2e8f0;
+    display: block;
+}
+
+/* Input / Output 醒目显示 */
+.algorithm strong {
+    color: #334155;
+    font-weight: 700;
+    display: inline-block;
+    margin: 1rem 0 0.5rem;
+}
+
+/* 伪代码编号列表 - 模拟论文 Algorithm 1 风格 */
+.algorithm ol {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    counter-reset: algorithm-step;
+    list-style: none;
+    padding-left: 2.2rem;
+    margin: 0.5rem 0 0;
+    background: #f1f5f9;
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+}
+
+.algorithm ol li {
+    counter-increment: algorithm-step;
+    margin-bottom: 0.85rem;
+    position: relative;
+    padding-left: 0.5rem;
+    line-height: 1.55;
+}
+
+.algorithm ol li:before {
+    content: counter(algorithm-step) ":";
+    position: absolute;
+    left: -2.2rem;
+    width: 2rem;
+    text-align: right;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* 注释 // 样式 */
+.algorithm ol li em,
+.algorithm ol li i {
+    color: #64748b;
+    font-style: normal;
+    opacity: 0.85;
+    margin-left: 0.5em;
+}
+
+/* 暗黑模式适配 */
+[data-theme="dark"] .algorithm {
+    background-color: #1e2937;
+    border-color: #334155;
+    color: #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .algorithm h4,
+[data-theme="dark"] .algorithm strong:first-child {
+    color: #f1f5f9;
+    border-bottom-color: #475569;
+}
+
+[data-theme="dark"] .algorithm ol {
+    background: #334155;
+}
+
+[data-theme="dark"] .algorithm ol li:before {
+    color: #cbd5e1;
+}
+
+/* 可根据需要继续追加其他自定义样式 */
+
+/* 博客列表排序按钮 */
+.sort-options {
+    margin: 1.5rem 0 1rem;
+    text-align: right;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.sort-btn {
+    background: transparent;
+    border: 2px solid #e2e8f0;
+    color: #64748b;
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.sort-btn:hover {
+    border-color: var(--primary-color, #007bff);
+    color: var(--primary-color, #007bff);
+    background: rgba(0, 123, 255, 0.05);
+}
+
+.sort-btn.active {
+    background: var(--primary-color, #007bff);
+    border-color: var(--primary-color, #007bff);
+    color: white;
+}
+
+[data-theme="dark"] .sort-btn {
+    border-color: #475569;
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .sort-btn:hover {
+    border-color: #60a5fa;
+    color: #60a5fa;
+    background: rgba(96, 165, 250, 0.1);
+}
+
+[data-theme="dark"] .sort-btn.active {
+    background: #3b82f6;
+    border-color: #3b82f6;
+}
+
+/* 标题与排序按钮同一行布局 */
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.sort-options {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.sort-btn {
+    background: transparent;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    padding: 0.4rem 1.1rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    min-width: 5.5rem;
+}
+
+.sort-btn:hover {
+    border-color: #64748b;
+    color: #334155;
+    background: #f8fafc;
+}
+
+.sort-btn.active {
+    background: #475569;
+    border-color: #475569;
+    color: #f8fafc;
+    box-shadow: 0 1px 3px rgba(71, 85, 105, 0.25);
+}
+
+[data-theme="dark"] .sort-btn {
+    border-color: #475569;
+    color: #cbd5e1;
+    background: transparent;
+}
+
+[data-theme="dark"] .sort-btn:hover {
+    border-color: #94a3b8;
+    color: #e2e8f0;
+    background: #334155;
+}
+
+[data-theme="dark"] .sort-btn.active {
+    background: #cbd5e1;
+    border-color: #cbd5e1;
+    color: #1e2937;
+    box-shadow: 0 1px 3px rgba(203, 213, 225, 0.3);
+}

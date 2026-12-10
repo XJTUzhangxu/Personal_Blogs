@@ -1,24 +1,27 @@
 ﻿baseURL = "https://www.zhangxu6.com/"
 languageCode = "zh-cn"
-title = "张旭的个人网站"
+title = "zhangxu6"
 theme = "PaperMod"
 
 [params]
-  author = "张旭"
+  author = "zhangxu6"
   description = "热爱技术与创造 | FPGA & AI 开发者"
   defaultTheme = "auto"
   ShowReadingTime = true
+  ShowWordCount = true
   ShowShareButtons = false
   ShowPostNavLinks = true
   ShowCodeCopyButtons = true
   ShowToc = true
+  DateFormat = "2006-01-02 15:04"
+  math = true
 
 [params.profileMode]
   enabled = true
-  title = "张旭"
-  subtitle = "热爱技术与创造 | FPGA & AI 开发者"
+  title = "zhangxu6"
+  subtitle = "热爱技术与创造 | FPGA & IC 开发者"
   imageUrl = "/images/avatar.png"
-  imageTitle = "张旭"
+  imageTitle = "zhangxu6"
   imageWidth = 180
   imageHeight = 180
 
@@ -47,5 +50,12 @@ theme = "PaperMod"
   weight = 4
 
 [markup]
-  [markup.goldmark.renderer]
-    unsafe = true
+  [markup.goldmark]
+      [markup.goldmark.renderer]
+        unsafe = true
+      [markup.goldmark.extensions]
+        [markup.goldmark.extensions.passthrough]
+          enable = true
+          [markup.goldmark.extensions.passthrough.delimiters]
+            block = [['\[', '\]'], ['$$', '$$']]
+            inline = [['\(', '\)']]

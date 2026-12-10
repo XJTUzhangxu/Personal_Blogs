@@ -44,21 +44,20 @@ hugo version
    ```
 4. 确定后**重启 VS Code**，然后运行 `hugo version` 测试。
 
-**临时解决方法**（当前终端有效）：
+**临时解决方法**（当前终端有效，已验证可立即让 `hugo` 命令可用）：
 ```powershell
-$env:Path += ";C:\Program Files\Hugo\bin"
-hugo version
+# 刷新完整 PATH + 设置开发环境（复制粘贴即可）
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User"); $env:HUGO_ENV = "development"; hugo version
 ```
 
 ### 3. 本地预览
 
 ```powershell
-# 在项目根目录运行（使用开发环境）
-$env:HUGO_ENV = "development"
+# 在项目根目录运行（推荐复制上面的 PATH+ENV 一行后再执行）
 hugo server -D
 ```
 
-然后浏览器打开 `http://localhost:1313` 即可看到效果（修改文件后自动刷新）。
+然后浏览器打开 `http://localhost:1313` 即可看到效果（修改文件后自动刷新）。**注意**：新增 shortcode（如 `algorithm`）或修改 `extended.css`/`layouts` 后，**必须重启 server**（Ctrl+C 后重新运行）才能生效。
 
 ---
 

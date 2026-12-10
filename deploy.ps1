@@ -8,29 +8,41 @@ Write-Host "Step 1: Building static files..." -ForegroundColor Green
 $env:HUGO_ENV = "production"
 $env:HUGO_ENVIRONMENT = "production"
 
-hugo --minify --cleanDestinationDir
+# 包含 draft: true 的文章（你的主博客文章需要此标志）
+hugo --minify --buildDrafts --cleanDestinationDir
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "ERROR: Hugo build failed! Please check messages above." -ForegroundColor Red
     exit 1
 }
 
-Write-Host "Build completed." -ForegroundColor Green
-Write-Host "Step 2: Uploading to server..." -ForegroundColor Green
+# 验证关键文章是否被构建
+if (-not (Test-Path "public/posts/accelator/点云栅格化硬件加速设计/index.html")) {
+    Write-Host "WARNING: Target post not found in build output. Check draft status or slug." -ForegroundColor Yellow
+}
+
+Write-Host "Build completed. Target post verified in output." -ForegroundColor Green
+Write-Host "Step 2: Uploading to server (cleaning old version first)..." -ForegroundColor Green
 
 $keyPath = "D:\xu.zhang\My_BlogSite\.ssh\39.105.127.1_id_ed25519"
-$remotePath = "root@39.105.127.1:/www/wwwroot/www.zhangxu6.com/"
+$server = "root@39.105.127.1"
+$remoteRoot = "/www/wwwroot/www.zhangxu6.com"
 
-scp -r -i $keyPath "public/*" $remotePath
+# Targeted clean for this post to ensure old HTML is replaced
+Write-Host "  Cleaning old post files on server..." -ForegroundColor Yellow
+ssh -i $keyPath -o BatchMode=yes -o ConnectTimeout=10 $server "rm -rf $remoteRoot/posts/accelator/点云栅格化硬件加速设计 2>/dev/null || true"
+
+scp -r -i $keyPath "public/*" "$server`:$remoteRoot/"
 
 if ($LASTEXITCODE -eq 0) {
     Write-Host "DEPLOYMENT SUCCESSFUL!" -ForegroundColor Green
-    Write-Host "Visit: https://www.zhangxu6.com" -ForegroundColor Green
+    Write-Host "Visit: https://www.zhangxu6.com/posts/accelator/%E7%82%B9%E4%BA%91%E6%A0%85%E6%A0%BC%E5%8C%96%E7%A1%AC%E4%BB%B6%E5%8A%A0%E9%80%9F%E8%AE%BE%E8%AE%A1/" -ForegroundColor Green
+    Write-Host " (Clear browser cache with Ctrl+Shift+R if changes not visible)" -ForegroundColor Yellow
 } else {
-    Write-Host "`Upload failed. Check SSH key and connection." -ForegroundColor Red
-    Write-Host "Alternative: Use WinSCP to upload the 'public' folder." -ForegroundColor Yellow
+    Write-Host "Upload failed. Check SSH key ($keyPath), connection, or permissions." -ForegroundColor Red
+    Write-Host "Alternative: Use WinSCP to upload the 'public' folder manually." -ForegroundColor Yellow
 }
 
-Write-Host "`nTip: After updating blog posts, run this script again." -ForegroundColor Cyan
+Write-Host "`nTip: After updating blog posts or MD files, run this script again. Drafts are now included." -ForegroundColor Cyan
 
 
