@@ -26,8 +26,8 @@
 
     <!-- 博客列表排序选项（与标题/类别同一行） -->
     <div class="sort-options">
-      <button onclick="sortPosts('date')" class="sort-btn active">日期</button>
-      <button onclick="sortPosts('title')" class="sort-btn">标题</button>
+      <button onclick="sortPosts('date')" class="sort-btn active" data-sort="date">日期</button>
+      <button onclick="sortPosts('title')" class="sort-btn" data-sort="title">标题</button>
     </div>
   </div>
   {{- if .Description }}
@@ -127,13 +127,13 @@
 </footer>
 {{- end }}
 
-<!-- 列表排序 JS (支持升序/降序切换) -->
+<!-- 列表排序 JS (支持升序/降序切换，修复引号不匹配导致远程点击无效的问题) -->
 <script>
 let currentSort = 'date';
 let currentDir = 'desc'; // 'desc' or 'asc'
 
 function sortPosts(sortBy) {
-  const items = Array.from(document.querySelectorAll('article.post-entry'));
+  const items = Array.from(document.querySelectorAll('article.post-entry, article.first-entry, article.tag-entry'));
   if (items.length === 0) return;
   
   const container = items[0].parentNode;
@@ -155,7 +155,7 @@ function sortPosts(sortBy) {
     } else if (sortBy === 'title') {
       valA = (a.dataset.title || '').toLowerCase();
       valB = (b.dataset.title || '').toLowerCase();
-      const cmp = valA.localeCompare(valB, 'zh');
+      const cmp = valA.localeCompare(valB, 'zh-CN');
       return currentDir === 'desc' ? -cmp : cmp;
     }
     return 0;
@@ -163,18 +163,31 @@ function sortPosts(sortBy) {
   
   items.forEach(item => container.appendChild(item));
   
-  // 更新按钮文字和激活状态
+  // 更新所有按钮的激活状态和箭头（修复远程点击后不更新高亮/箭头的问题）
   document.querySelectorAll('.sort-btn').forEach(btn => {
-    const isActive = btn.getAttribute('onclick').includes(`('${sortBy}'`);
+    const btnSort = btn.getAttribute('data-sort');
+    const isActive = btnSort === currentSort;
     btn.classList.toggle('active', isActive);
+    
+    // 清理旧箭头，更新文本
+    let baseText = btn.textContent.replace(/[↑↓ ]/g, '').trim();
     if (isActive) {
       const arrow = currentDir === 'desc' ? ' ↓' : ' ↑';
-      btn.textContent = btn.textContent.replace(/[↑↓]/, '') + arrow;
+      btn.textContent = baseText + arrow;
+    } else {
+      btn.textContent = baseText;
     }
   });
 }
 
-// 默认由 Hugo 模板排序（最新在前），按钮用于交互切换标题/日期排序
+// 初始化：页面加载时为默认活跃按钮添加箭头（确保刷新后立即显示箭头）
+window.addEventListener('load', function() {
+  const activeBtn = document.querySelector('.sort-btn.active');
+  if (activeBtn) {
+    let baseText = activeBtn.textContent.replace(/[↑↓ ]/g, '').trim();
+    activeBtn.textContent = baseText + ' ↓';
+  }
+});
 </script>
 
 {{- end }}{{/* end profileMode */}}

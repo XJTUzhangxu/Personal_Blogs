@@ -28,36 +28,28 @@ git submodule update --init --recursive
 hugo version
 ```
 
-### 2. 永久添加 Hugo 到 Windows 环境变量（解决 "hugo 无法识别" 问题）
+### 2. 设置 Hugo 环境变量（推荐方法，已验证有效）
 
-如果重启后仍然提示 "hugo 不是内部或外部命令"，请手动添加：
+**每次打开新终端/VS Code 时，运行以下一行命令刷新完整 PATH 并设置环境变量**（解决 WinGet 路径动态变化问题，比手动添加更可靠）：
 
-1. 右键 "此电脑" → 属性 → 高级系统设置 → 环境变量
-2. 在 "系统变量" 中找到 **Path**，点击编辑
-3. 点击 "新建"，添加以下路径（根据你的安装位置，可能为）：
-   ```
-   C:\Program Files\Hugo\bin
-   ```
-   或
-   ```
-   C:\Users\你的用户名\AppData\Local\Microsoft\WinGet\Packages\Hugo.Hugo.Extended_*
-   ```
-4. 确定后**重启 VS Code**，然后运行 `hugo version` 测试。
-
-**临时解决方法**（当前终端有效，已验证可立即让 `hugo` 命令可用）：
 ```powershell
-# 刷新完整 PATH + 设置开发环境（复制粘贴即可）
 $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User"); $env:HUGO_ENV = "development"; hugo version
 ```
+
+- 这会立即让 `hugo` 可用，并设置 `HUGO_ENV=development`（本地开发默认）。
+- **生产构建时**改成：`$env:HUGO_ENV = "production"`
+- 如果想永久避免重复输入，可将此命令添加到 PowerShell  profile（`notepad $PROFILE`）或 VS Code terminal settings。
+
+（原手动 GUI 添加 Path 的方法已移除，因为 WinGet 路径含版本号，容易过时。）
 
 ### 3. 本地预览
 
 ```powershell
-# 在项目根目录运行（推荐复制上面的 PATH+ENV 一行后再执行）
+# 刷新 PATH + 开发环境后运行（复制上面一行再执行此命令）
 hugo server -D
 ```
 
-然后浏览器打开 `http://localhost:1313` 即可看到效果（修改文件后自动刷新）。**注意**：新增 shortcode（如 `algorithm`）或修改 `extended.css`/`layouts` 后，**必须重启 server**（Ctrl+C 后重新运行）才能生效。
+然后浏览器打开 `http://localhost:1313` 即可看到效果（修改文件后自动刷新）。**注意**：新增 shortcode（如 `algorithm`）、修改 `layouts/list.html` 或 CSS 后，**必须重启 server**（Ctrl+C 后重新运行）才能生效。
 
 ---
 
@@ -85,14 +77,17 @@ hugo server -D
    - 主要修改 `[params]` 部分（PaperMod 主题参数）
    - `baseURL` 改成你的域名
 
-3. **`assets/css/extended.css`**
+3. **`layouts/list.html`**
+   - 修改博客列表排序逻辑、高亮、箭头（当前已优化，支持本地/远端一致）
+
+4. **`assets/css/extended.css`**（或 `assets/css/extended/custom.css`）
    - 修改网站整体样式、颜色、布局
    - 可覆盖 PaperMod 默认样式
 
-4. **`content/resume.md`**
+5. **`content/resume.md`**
    - 修改简历内容
 
-5. **`static/images/`**
+6. **`static/images/`**
    - 放 Logo、文章图片等静态资源
 
 **不需要修改**：
@@ -114,24 +109,22 @@ hugo new posts/2025-12-10-我的新博客.md
 ### 2. 本地测试
 
 ```powershell
-# 使用开发环境变量
-$env:HUGO_ENV = "development"
-hugo server -D
+# 始终先刷新 PATH + 开发环境（复制粘贴）
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User"); $env:HUGO_ENV = "development"; hugo server -D
 ```
 
 ### 3. 生成静态文件（生产环境）
 
 ```powershell
-# 设置生产环境变量
-$env:HUGO_ENV = "production"
-hugo --minify --cleanDestinationDir
+# 刷新 PATH + 生产环境（推荐带 --buildDrafts 以包含草稿文章）
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User"); $env:HUGO_ENV = "production"; hugo --minify --buildDrafts --cleanDestinationDir
 ```
 
 生成的文件在 `public/` 目录（已压缩优化）。
 
 ### 4. 部署到服务器
 
-使用一键脚本（推荐，已内置环境变量处理）：
+使用一键脚本（**强烈推荐**，内部已包含 PATH 刷新 + 生产环境变量 + 清理旧 `/posts/` 等文件，确保 list.html 更新生效）：
 
 ```powershell
 .\deploy.ps1
@@ -164,18 +157,17 @@ hugo --minify --cleanDestinationDir
 
 ## 五、注意事项
 
-- **新增博客后**不需要修改任何列表页面，Hugo 会自动更新（`content/posts/` 下的 Markdown 文件会自动被发现）。
-- **清理服务器旧文件**建议在首次部署前执行（见 `deploy.ps1` 或手动删除 `public/` 后重新构建）。
-- 如遇到 `hugo` 命令找不到的问题，重启 VS Code、终端，或运行以下命令刷新 PATH：
-  ```powershell
-  $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
-  ```
+- **新增博客后**不需要修改列表页面（`layouts/list.html` 已处理日期/标题排序、高亮和箭头，Hugo 自动更新 `content/posts/` 下的 Markdown）。
+- 修改 `layouts/list.html` 后**必须重新构建并部署**（`deploy.ps1` 会清理旧文件确保生效）。
+- **Hugo 命令问题**：始终先运行 PATH 刷新命令（`$env:Path = ...`），此方法已验证在本地和部署环境中成功。
+- **清理服务器旧文件**：`deploy.ps1` 已自动处理（包括 `/posts/` 和 JS/CSS 缓存）。
+- 生产构建始终使用 `HUGO_ENV=production` + `--buildDrafts` 以包含所有文章。
 
 ---
 
-**最后更新**：2026-12-08
+**最后更新**：2026-12-10
 
-**维护提示**：日常工作主要集中在 `content/posts/` 和 `hugo.toml` 两个地方。
+**维护提示**：日常工作主要集中在 `content/posts/`、`layouts/list.html` 和 `hugo.toml`。排序功能现已修复（远端刷新后点击也能正常高亮+显示箭头+排序）。
 
 有任何问题（样式调整、功能增加、部署错误等），随时修改此文件或联系我。
 

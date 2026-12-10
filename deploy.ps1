@@ -28,9 +28,9 @@ $keyPath = "D:\xu.zhang\My_BlogSite\.ssh\39.105.127.1_id_ed25519"
 $server = "root@39.105.127.1"
 $remoteRoot = "/www/wwwroot/www.zhangxu6.com"
 
-# Targeted clean for this post to ensure old HTML is replaced
-Write-Host "  Cleaning old post files on server..." -ForegroundColor Yellow
-ssh -i $keyPath -o BatchMode=yes -o ConnectTimeout=10 $server "rm -rf $remoteRoot/posts/accelator/点云栅格化硬件加速设计 2>/dev/null || true"
+# Clean JS and entire posts directory to ensure new HTML/JS (list page + articles) replace old ones on server
+Write-Host "  Cleaning old files on server (JS + all posts)..." -ForegroundColor Yellow
+ssh -i $keyPath -o BatchMode=yes -o ConnectTimeout=10 $server "rm -rf $remoteRoot/js $remoteRoot/posts 2>/dev/null || true"
 
 scp -r -i $keyPath "public/*" "$server`:$remoteRoot/"
 
