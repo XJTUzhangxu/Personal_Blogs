@@ -5,7 +5,7 @@ theme = "PaperMod"
 
 [params]
   author = "zhangxu6"
-  description = "热爱技术与创造 | FPGA & AI 开发者"
+  description = "热爱技术与创造 | IC & AI 开发者"
   defaultTheme = "auto"
   ShowReadingTime = true
   ShowWordCount = true
@@ -59,3 +59,8 @@ theme = "PaperMod"
           [markup.goldmark.extensions.passthrough.delimiters]
             block = [['\[', '\]'], ['$$', '$$']]
             inline = [['\(', '\)']]
+
+[module]
+  [[module.mounts]]
+    source = "images"
+    target = "static/images"
